@@ -247,7 +247,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 <section id="tarifs">
  <div class="wrap">
   <div class="rv"><div class="cap">Tarifs</div><h2 style="margin-top:26px"><span class="ln"><span>Un prix par salle.</span></span><span class="ln"><span>Tout compris.</span></span></h2></div>
-  <div class="offer rv"><p><b>Jusqu'au 31 décembre.</b> Livraison offerte, lampes de rechange incluses, installation avant le 14 février.</p><div class="cd" id="cd" aria-label="Temps restant"></div></div>
+  <div class="offer rv"><p><b>Jusqu'au 31 décembre.</b> Livraison offerte, installation avant le 14 février.</p><div class="cd" id="cd" aria-label="Temps restant"></div></div>
   <div class="plans rv" id="plans"></div>
   <p class="inc rv"><b>Toujours inclus :</b> lampes, station de charge, teinte réglée, livraison en France, garantie 1 an. Prix hors taxes. Lampe supplémentaire 49 €, station 149 €, gravure de votre logo 3 € par lampe dès 50.</p>
  </div>
@@ -296,7 +296,7 @@ cards.filter(c=>!c.classList.contains('photo')).forEach(c=>sio.observe(c));
 if(!reduce&&matchMedia('(hover:hover)').matches)cards.forEach(c=>{const v=c.querySelector('.vis');c.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;v.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>v.style.transform='')});
 
 /* tarifs */
-const PLANS=[['Essentiel','15 tables','749','50 € par table','1 lampe de rechange offerte',0,'une station de charge'],['Signature','25 tables','1 149','46 € par table','2 lampes de rechange offertes',1,'une station de charge'],['Grande salle','50 tables','2 090','42 € par table','3 lampes de rechange offertes',0,'deux stations de charge']];
+const PLANS=[['Essentiel','15 tables','749','50 € par table','Livraison offerte',0,'une station de charge'],['Signature','25 tables','1 149','46 € par table','Livraison offerte',1,'une station de charge'],['Grande salle','50 tables','2 090','42 € par table','Livraison offerte',0,'deux stations de charge']];
 $('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p[5]?' k':''}"><div class="cap">${p[0]}${p[5]?' · Recommandé':''}</div><div class="n">${p[1]}, ${p[6]}</div><div class="p">${p[2]} €<small>HT</small></div><div class="u">${p[3]}</div><div class="g">${p[4]}</div><a class="btn${p[5]?' w':''}" target="_blank" rel="noopener" href="${wa('Bonjour, je souhaite commander le pack '+p[0]+' ('+p[1]+').')}">Commander sur WhatsApp</a></div>`).join('');
 const end=new Date(2026,11,31,23,59,59);
 function tick(){let d=Math.max(0,end-new Date());$('#cd').innerHTML=[[864e5,'Jours'],[36e5,'Heures'],[6e4,'Minutes']].map(([m,l])=>{const n=Math.floor(d/m);d-=n*m;return`<div>${String(n).padStart(2,'0')}<span>${l}</span></div>`}).join('')}
