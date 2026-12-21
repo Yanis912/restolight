@@ -39,6 +39,42 @@ header nav a{transition:color .4s}header nav a:hover{color:var(--ink)}
 header .btn{min-height:42px;padding:0 20px;font-size:12px}
 @media(max-width:900px){header nav{display:none}}
 
+
+/* ouverture : diptyque photo */
+#ouverture{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#0c0a09;isolation:isolate}
+.dip{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.dip figure{position:relative;margin:0;overflow:hidden}
+.dip img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transform:translate3d(0,var(--py,0),0) scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1.6s;filter:brightness(.82) saturate(.92);will-change:transform}
+.dip figure:nth-child(1) img{object-position:50% 62%}
+.dip figure:nth-child(2) img{object-position:50% 70%}
+#ouverture.in .dip img{transform:translate3d(0,var(--py,0),0) scale(1)}
+.dip figcaption{position:absolute;top:110px;left:clamp(22px,3vw,40px);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#ece6dcb3;opacity:0;transition:opacity 1.4s .8s}
+#ouverture.in .dip figcaption{opacity:1}
+.dip figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0c0a09b3 0%,transparent 26%,transparent 46%,#0c0a09 100%)}
+.dip .curtain{position:absolute;inset:0;background:#0c0a09;transform-origin:top;transition:transform 1.8s cubic-bezier(.7,0,.2,1);z-index:2}
+.dip figure:nth-child(2) .curtain{transition-delay:.18s}
+#ouverture.in .curtain{transform:scaleY(0)}
+.ov{position:absolute;left:0;right:0;bottom:clamp(48px,10vh,110px);z-index:3;text-align:center;padding:0 22px}
+.ov>*{opacity:0;transform:translateY(26px);transition:opacity 1.3s cubic-bezier(.2,.7,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1)}
+#ouverture.in .ov>*{opacity:1;transform:none}
+#ouverture.in .ov>:nth-child(1){transition-delay:.9s}#ouverture.in .ov>:nth-child(2){transition-delay:1.05s}#ouverture.in .ov>:nth-child(3){transition-delay:1.2s}#ouverture.in .ov>:nth-child(4){transition-delay:1.35s}
+.ov .cap{color:#ece6dcc0;margin-bottom:22px}
+.ov h1{text-shadow:0 2px 40px #0006}
+.ov p{margin:20px auto 0;color:#e6ded3;max-width:460px}
+.ov .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.ov .btn:not(.w){background:#0c0a0959;backdrop-filter:blur(8px)}
+.dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:none;gap:10px}
+.dots i{width:30px;height:1px;background:#ffffff40;transition:background .6s}.dots i.on{background:var(--ink)}
+@media(max-width:760px){
+ .dip{grid-template-columns:1fr}
+ .dip figure{grid-area:1/1;opacity:0;transition:opacity 1.6s}
+ .dip figure.on{opacity:1}
+ .dip figcaption{top:96px}
+ .dots{display:flex}
+ .ov p{font-size:16px}
+}
+
+.mb{display:none}@media(max-width:760px){.mb{display:inline}}
 /* geste : scène 3D collante */
 #geste{position:relative;height:420vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 68%,#1f1712 0%,#120e0c 50%,#0c0a09 100%)}
@@ -184,17 +220,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 <body>
 
 <header id="hd"><div class="wrap">
- <a class="mark" href="#geste">RESTOLIGHT</a>
+ <a class="mark" href="#ouverture">RESTOLIGHT</a>
  <nav><a href="#maison">La maison</a><a href="#recits">En salle</a><a href="#station">La station</a><a href="#tarifs">Tarifs</a></nav>
  <a class="btn wa" href="#contact">WhatsApp</a>
 </div></header>
+
+<section id="ouverture" aria-label="RestoLight en salle">
+ <div class="dip">
+  <figure class="on"><img src="salle-interieur.jpg" alt="Salle de restaurant, une lampe RestoLight allumée sur chaque table" fetchpriority="high"><figcaption>En salle</figcaption><div class="curtain"></div></figure>
+  <figure><img src="terrasse-mer.jpg" alt="Terrasse face à la mer, lampes RestoLight sur les tables au crépuscule"><figcaption>En terrasse</figcaption><div class="curtain"></div></figure>
+ </div>
+ <div class="ov">
+  <div class="cap">Éclairage de service</div>
+  <h1>Le service,<br class="mb"> en un geste.</h1>
+  <p>La lampe de table qui appelle le serveur.</p>
+  <div class="row"><a class="btn w" href="#geste">Découvrir</a><a class="btn wa" href="#contact">Écrire sur WhatsApp</a></div>
+ </div>
+ <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+</section>
 
 <div id="geste">
  <div class="stage">
   <canvas id="hero" aria-label="La lampe RestoLight en trois dimensions"></canvas>
   <div class="veil"></div>
   <div class="chap">
-   <div class="ch on"><div class="cap">Éclairage de service</div><h1>Le service, en un geste.</h1><p>La lampe de table qui appelle le serveur.</p><div class="row"><a class="btn w" href="#maison">Découvrir</a><a class="btn wa" href="#contact">Écrire sur WhatsApp</a></div></div>
+   <div class="ch on"><div class="cap">La lampe</div><h2>Un objet, un seul geste.</h2><p>Faites défiler pour la voir travailler.</p></div>
    <div class="ch"><div class="cap">I</div><h2>Une lumière, à chaque table.</h2><p>Douce, sans fil, posée là où vous la voulez.</p></div>
    <div class="ch"><div class="cap">II</div><h2>Retournée, elle appelle.</h2><p>Un rouge net, visible de toute la salle. Le client n'a plus à chercher un regard.</p></div>
    <div class="ch"><div class="cap">III</div><h2>Le serveur arrive.</h2><p>Il la remet à l'endroit. La lumière revient, le service continue.</p></div>
@@ -460,6 +510,17 @@ if(window.THREE){
    R.render(S,cam)})(t0)}
 }
 }
+</script>
+
+<script>
+(()=>{const o=document.getElementById('ouverture');if(!o)return;
+requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('in')));
+const imgs=o.querySelectorAll('.dip img'),figs=o.querySelectorAll('.dip figure'),dots=o.querySelectorAll('.dots i');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0;const par=()=>{t=0;const y=Math.min(scrollY,innerHeight);imgs.forEach((im,i)=>im.style.setProperty('--py',(y*(i?.22:.32)).toFixed(1)+'px'))};
+if(!rm)addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(par)},{passive:true});
+let k=0;setInterval(()=>{if(!matchMedia('(max-width:760px)').matches)return;figs[k].classList.remove('on');dots[k].classList.remove('on');k=(k+1)%figs.length;figs[k].classList.add('on');dots[k].classList.add('on')},5200);
+})();
 </script>
 </body>
 </html>
